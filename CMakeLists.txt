@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.4)
-project(fclib)
+project(fclib LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 
@@ -7,6 +7,8 @@ set(CMAKE_CXX_STANDARD 23)
 set(MAIN_APP_INCLUDE_DIR "" CACHE PATH "Path to flagcalc's include directory")
 
 add_compile_definitions("LONGINT=long int")
+
+
 
 if(NOT EXISTS "${MAIN_APP_INCLUDE_DIR}/PluginAPI.h")
     message(FATAL_ERROR "Set MAIN_APP_INCLUDE_DIR to the folder containing PluginAPI.h")
@@ -22,7 +24,13 @@ if(NOT EXISTS "${MAIN_APP_INCLUDE_DIR}/PluginAPI.h")
     message(FATAL_ERROR "Set MAIN_APP_INCLUDE_DIR to the folder containing PluginAPI.h")
 endif()
 
-add_library(fclib SHARED library.cpp)
+add_library(fclib SHARED library.cpp
+        library.h)
+
+if(APPLE)
+    target_link_options(fclib PRIVATE "-Wl,-undefined,dynamic_lookup")
+endif()
+
 
 target_include_directories(fclib PRIVATE "${MAIN_APP_INCLUDE_DIR}")
 

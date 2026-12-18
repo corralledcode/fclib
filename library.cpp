@@ -1,10 +1,9 @@
 #include "library.h"
 
 #include <iostream>
-
-#include "PluginAPI.h"
-#include <cmath>
 #include <ameas.h>
+#include "PluginAPI.h"
+
 
 class epsilonmeas : public meas
 {
@@ -18,6 +17,8 @@ public:
     }
     epsilonmeas(mrecords* recin) : meas(recin,"epsilonm","epsilon = |E|/|V|") {}
 };
+
+
 
 
 PLUGIN_EXPORT
